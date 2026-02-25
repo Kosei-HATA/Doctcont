@@ -1,0 +1,39 @@
+services:
+  # ── Backend (FastAPI) ──────────────────────────────────────────
+  - type: web
+    name: aflac-backend
+    runtime: python
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        # Set this in Render dashboard to your PostgreSQL connection string
+        # e.g. postgresql+asyncpg://user:pass@host/dbname
+        value: sqlite+aiosqlite:///app.db   # replace with PostgreSQL for production
+      - key: ALLOWED_ORIGINS
+        # Comma-separated list of your frontend URLs on Render
+        value: https://aflac-frontend.onrender.com
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1
+
+  # ── Frontend (React/Vite) ──────────────────────────────────────
+  - type: web
+    name: aflac-frontend
+    runtime: static
+    region: oregon
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        # URL of the backend service above
+        value: https://aflac-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    rootDir: frontend

@@ -1,0 +1,261 @@
+INFO:     Will watch for changes in these directories: ['/Users/noahqxs/codes/Aflacintern/backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [28344] using WatchFiles
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/server.py", line 65, in run
+    return asyncio.run(self.serve(sockets=sockets))
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/server.py", line 69, in serve
+    await self._serve(sockets)
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/server.py", line 76, in _serve
+    config.load()
+    ~~~~~~~~~~~^^
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/config.py", line 434, in load
+    self.loaded_app = import_from_string(self.app)
+                      ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/noahqxs/codes/Aflacintern/backend/venv/lib/python3.13/site-packages/uvicorn/importer.py", line 19, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/noahqxs/codes/Aflacintern/backend/main.py", line 46, in <module>
+    from routers.company_router import router as company_router
+  File "/Users/noahqxs/codes/Aflacintern/backend/routers/company_router.py", line 8, in <module>
+    from auth import require_user
+ImportError: cannot import name 'require_user' from 'auth' (/Users/noahqxs/codes/Aflacintern/backend/auth.py). Did you mean: 'require_role'?
+WARNING:  WatchFiles detected changes in 'routers/company_router.py'. Reloading...
+INFO:     Started server process [28841]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52348 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52348 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52350 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52350 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52505 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52569 - "OPTIONS /api/auth/me HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:52571 - "OPTIONS /api/auth/me HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:52596 - "OPTIONS /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52598 - "OPTIONS /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52600 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52600 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52633 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52602 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52650 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52650 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52652 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52666 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52666 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52668 - "POST /api/dev/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52686 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52689 - "GET /api/dev/users HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52691 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52717 - "OPTIONS /api/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52719 - "POST /api/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52717 - "OPTIONS /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52724 - "OPTIONS /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52726 - "OPTIONS /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52727 - "OPTIONS /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52729 - "OPTIONS /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52717 - "OPTIONS /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52724 - "OPTIONS /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52726 - "OPTIONS /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52735 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52733 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52737 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52735 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52733 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52737 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52719 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52719 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52740 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52753 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52731 - "OPTIONS /api/patient/me/records HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52765 - "OPTIONS /api/patient/me/shares HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52768 - "OPTIONS /api/patient/me/records HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52769 - "OPTIONS /api/patient/me/shares HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52773 - "GET /api/patient/me/shares HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52771 - "GET /api/patient/me/records HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52773 - "GET /api/patient/me/shares HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52771 - "GET /api/patient/me/records HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52776 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "OPTIONS /api/patient/me/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52783 - "OPTIONS /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52784 - "OPTIONS /api/patient/me/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "OPTIONS /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52790 - "GET /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52788 - "GET /api/patient/me/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52790 - "GET /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52788 - "GET /api/patient/me/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52788 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52795 - "POST /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52795 - "GET /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52821 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "POST /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52830 - "GET /api/patient/me/vitals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52850 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52856 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52860 - "OPTIONS /api/patient/me/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52862 - "OPTIONS /api/patient/me/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52864 - "OPTIONS /api/company/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52866 - "OPTIONS /api/patient/me/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52868 - "OPTIONS /api/patient/me/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52869 - "OPTIONS /api/company/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52875 - "GET /api/company/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52874 - "GET /api/patient/me/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52871 - "GET /api/patient/me/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52875 - "GET /api/company/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52874 - "GET /api/patient/me/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52871 - "GET /api/patient/me/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52871 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52881 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52888 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52893 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52898 - "OPTIONS /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52900 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52928 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52933 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52931 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52934 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52933 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52931 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52934 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52928 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52928 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52939 - "POST /api/dev/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52939 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52941 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52944 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52950 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52959 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52961 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52959 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52961 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52955 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52972 - "POST /api/dev/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52974 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52976 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52979 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52984 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52981 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52985 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52984 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52981 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52985 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52979 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52979 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52991 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53005 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53002 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53006 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53005 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53002 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53006 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53015 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53015 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53022 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53020 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53023 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53022 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53020 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53023 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53023 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53015 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53023 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53026 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53026 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53026 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53038 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53038 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53026 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53026 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53048 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53048 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53056 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53059 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "GET /api/community/tags/popular?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53056 - "GET /api/patient/me/groups HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53059 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "GET /api/community/feed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53063 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53066 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53072 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53074 - "POST /api/dev/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53077 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53079 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53082 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53102 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53105 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53107 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53115 - "OPTIONS /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53117 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53122 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53130 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28841]
+INFO:     Started server process [30034]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:53136 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53138 - "POST /api/dev/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53142 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53151 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53153 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53159 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53163 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53173 - "GET /api/patient/me/notifications?unread=true HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53179 - "POST /api/auth/logout HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53183 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53185 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53183 - "OPTIONS /api/company/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "OPTIONS /api/company/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53185 - "GET /api/company/messages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53185 - "GET /api/company/messages HTTP/1.1" 200 OK
