@@ -53,9 +53,8 @@ export default function AdminDashboard() {
                 const data = await api<UserData[]>("/api/admin/users");
                 setUsers(data);
             } else if (t === "posts") {
-                // Fetch posts from community feed as admin
-                const data = await api<{ posts: PostData[] }>("/api/community/feed?limit=50");
-                setPosts(data.posts);
+                const data = await api<PostData[]>("/api/admin/posts");
+                setPosts(data);
             }
         } catch { }
         setLoading(false);
@@ -199,7 +198,7 @@ export default function AdminDashboard() {
                                             </div>
                                             <p className="text-sm text-slate-700 whitespace-pre-wrap line-clamp-3">{p.text}</p>
                                             {p.image_url && (
-                                                <img src={`${API}${p.image_url}`} alt="投稿画像" className="mt-2 h-16 w-24 object-cover rounded-lg border border-slate-100" />
+                                                <img src={p.image_url.startsWith("http") ? p.image_url : `${API}${p.image_url}`} alt="投稿画像" className="mt-2 h-16 w-24 object-cover rounded-lg border border-slate-100" />
                                             )}
                                         </div>
                                         <button

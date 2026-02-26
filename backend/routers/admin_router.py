@@ -93,3 +93,29 @@ async def admin_delete_post(
     post.deleted_at = datetime.utcnow()
     await db.commit()
     return {"message": "Post deleted"}
+
+
+@router.get("/posts")
+async def list_all_posts(
+    db: AsyncSession = Depends(get_db),
+    admin: User = Depends(require_admin),
+):
+    """Admin: list all non-deleted community posts."""
+    result = await db.execute(
+        select(Post, User)
+        .join(User, Post.author_patient_id == User.id)
+        .where(Post.deleted_at.is_(None))
+        .order_by(Post.created_at.desc())
+        .limit(100)
+    )
+    rows = result.all()
+    return [
+        {
+            "id": post.id,
+            "author_display_name": author.display_name,
+            "text": post.text,
+            "image_url": post.image_url,
+            "created_at": post.created_at,
+        }
+        for post, author in rows
+    ]

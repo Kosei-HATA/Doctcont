@@ -137,7 +137,7 @@ function DocumentsView({ msgId }: { msgId: string }) {
             {docs.map(doc => (
                 <a
                     key={doc.id}
-                    href={`${API}${doc.file_url}`}
+                    href={doc.file_url.startsWith("http") ? doc.file_url : `${API}${doc.file_url}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2.5 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 text-indigo-700 rounded-xl px-4 py-2.5 transition"

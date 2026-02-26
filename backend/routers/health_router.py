@@ -59,6 +59,22 @@ async def update_health_profile(
     profile.sleep_quality = req.sleep_quality
     profile.pain_level = req.pain_level
     profile.additional_notes = req.additional_notes
+    # 新質問票フィールド
+    profile.forbidden_foods = req.forbidden_foods
+    profile.exercise_restriction = req.exercise_restriction
+    profile.outing_restriction = req.outing_restriction
+    profile.prolonged_standing = req.prolonged_standing
+    profile.desk_work = req.desk_work
+    profile.alcohol = req.alcohol
+    profile.smoking = req.smoking
+    profile.bathing = req.bathing
+    profile.transportation = req.transportation
+    profile.driving = req.driving
+    profile.medication_status = req.medication_status
+    profile.needs_hospital_visit = req.needs_hospital_visit
+    profile.medication_side_effects = req.medication_side_effects
+    profile.heavy_lifting = req.heavy_lifting
+    profile.commute_method = req.commute_method
     profile.updated_at = datetime.utcnow()
 
     await db.commit()

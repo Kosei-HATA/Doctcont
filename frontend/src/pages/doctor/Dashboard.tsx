@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { api } from "../../api";
+import { api, uploadFormData } from "../../api";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL ?? "";
 
 interface Patient {
     id: string;
@@ -51,13 +51,7 @@ export default function DoctorDashboard() {
     async function uploadImage(file: File): Promise<string | null> {
         const formData = new FormData();
         formData.append("file", file);
-        const res = await fetch(`${API}/api/upload`, {
-            method: "POST",
-            body: formData,
-            credentials: "include",
-        });
-        if (!res.ok) throw new Error("Upload failed");
-        const data = await res.json();
+        const data = await uploadFormData<{ url: string }>("/api/upload", formData);
         return data.url;
     }
 
@@ -106,7 +100,7 @@ export default function DoctorDashboard() {
             hospital_address: r.hospital_address || "",
             department: r.department || "",
         });
-        if (r.image_url) setImagePreview(`${API}${r.image_url}`);
+        if (r.image_url) setImagePreview(r.image_url.startsWith("http") ? r.image_url : `${API}${r.image_url}`);
     }
 
     function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
@@ -244,7 +238,7 @@ export default function DoctorDashboard() {
                                 <p className="text-slate-700 whitespace-pre-wrap text-sm mb-2">{r.body}</p>
                                 {r.image_url && (
                                     <img
-                                        src={`${API}${r.image_url}`}
+                                        src={r.image_url.startsWith("http") ? r.image_url : `${API}${r.image_url}`}
                                         alt="カルテ画像"
                                         className="w-full max-h-48 object-cover rounded-lg border border-slate-200 mb-2"
                                     />

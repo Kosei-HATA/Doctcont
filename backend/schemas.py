@@ -29,6 +29,7 @@ class UserResponse(BaseModel):
     display_name: str
     age: Optional[int] = None
     diagnosis: Optional[str] = None
+    access_token: Optional[str] = None
 
     class Config:
         from_attributes = True
@@ -266,13 +267,29 @@ class HealthProfileRequest(BaseModel):
     diet_restrictions: List[str] = []
     can_travel: Optional[bool] = None
     travel_notes: Optional[str] = None
-    exercise_level: Optional[str] = None  # none, light, moderate, active
+    exercise_level: Optional[str] = None
     allergies: List[str] = []
     current_medications: List[str] = []
-    mobility_level: Optional[str] = None  # independent, assisted, wheelchair, bedridden
-    sleep_quality: Optional[str] = None  # good, fair, poor
-    pain_level: Optional[int] = None  # 0-10
+    mobility_level: Optional[str] = None
+    sleep_quality: Optional[str] = None
+    pain_level: Optional[int] = None
     additional_notes: Optional[str] = None
+    # 新質問票フィールド
+    forbidden_foods: Optional[str] = None
+    exercise_restriction: Optional[str] = None   # ok / caution / ng
+    outing_restriction: Optional[str] = None
+    prolonged_standing: Optional[str] = None
+    desk_work: Optional[str] = None
+    alcohol: Optional[str] = None
+    smoking: Optional[str] = None
+    bathing: Optional[str] = None
+    transportation: List[str] = []
+    driving: Optional[str] = None
+    medication_status: Optional[str] = None
+    needs_hospital_visit: Optional[bool] = None
+    medication_side_effects: Optional[str] = None
+    heavy_lifting: Optional[str] = None
+    commute_method: List[str] = []
 
 
 class HealthProfileResponse(BaseModel):
@@ -288,6 +305,62 @@ class HealthProfileResponse(BaseModel):
     sleep_quality: Optional[str] = None
     pain_level: Optional[int] = None
     additional_notes: Optional[str] = None
+    # 新質問票フィールド
+    forbidden_foods: Optional[str] = None
+    exercise_restriction: Optional[str] = None
+    outing_restriction: Optional[str] = None
+    prolonged_standing: Optional[str] = None
+    desk_work: Optional[str] = None
+    alcohol: Optional[str] = None
+    smoking: Optional[str] = None
+    bathing: Optional[str] = None
+    transportation: List[str] = []
+    driving: Optional[str] = None
+    medication_status: Optional[str] = None
+    needs_hospital_visit: Optional[bool] = None
+    medication_side_effects: Optional[str] = None
+    heavy_lifting: Optional[str] = None
+    commute_method: List[str] = []
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ── Medical Appointments ──────────────────────────────
+
+class AppointmentCreateRequest(BaseModel):
+    title: str
+    event_type: str = "hospital_visit"  # hospital_visit | hospitalization | other
+    start_date: str                     # YYYY-MM-DD
+    end_date: Optional[str] = None
+    hospital_name: Optional[str] = None
+    department: Optional[str] = None
+    notes: Optional[str] = None
+
+
+class AppointmentUpdateRequest(BaseModel):
+    title: Optional[str] = None
+    event_type: Optional[str] = None
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    hospital_name: Optional[str] = None
+    department: Optional[str] = None
+    notes: Optional[str] = None
+
+
+class AppointmentResponse(BaseModel):
+    id: str
+    patient_id: str
+    title: str
+    event_type: str
+    start_date: str
+    end_date: Optional[str] = None
+    hospital_name: Optional[str] = None
+    department: Optional[str] = None
+    notes: Optional[str] = None
+    share_token: Optional[str] = None
+    created_at: datetime
     updated_at: datetime
 
     class Config:

@@ -40,7 +40,17 @@ async def register(req: RegisterRequest, response: Response, db: AsyncSession = 
     token = create_access_token({"sub": user.id, "role": user.role.value})
     set_token_cookie(response, token)
 
-    return UserResponse(id=user.id, username=user.username, role=user.role.value, is_approved=user.is_approved, real_name=user.real_name, display_name=user.display_name, age=user.age, diagnosis=user.diagnosis)
+    return UserResponse(
+        id=user.id, 
+        username=user.username, 
+        role=user.role.value, 
+        is_approved=user.is_approved, 
+        real_name=user.real_name, 
+        display_name=user.display_name, 
+        age=user.age, 
+        diagnosis=user.diagnosis,
+        access_token=token
+    )
 
 
 @router.post("/login", response_model=UserResponse)
@@ -49,11 +59,24 @@ async def login(req: LoginRequest, response: Response, db: AsyncSession = Depend
     user = result.scalar_one_or_none()
     if not user or not verify_password(req.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
+    
+    if not user.is_approved:
+        raise HTTPException(status_code=403, detail="Account is banned or pending approval")
 
     token = create_access_token({"sub": user.id, "role": user.role.value})
     set_token_cookie(response, token)
 
-    return UserResponse(id=user.id, username=user.username, role=user.role.value, is_approved=user.is_approved, real_name=user.real_name, display_name=user.display_name, age=user.age, diagnosis=user.diagnosis)
+    return UserResponse(
+        id=user.id, 
+        username=user.username, 
+        role=user.role.value, 
+        is_approved=user.is_approved, 
+        real_name=user.real_name, 
+        display_name=user.display_name, 
+        age=user.age, 
+        diagnosis=user.diagnosis,
+        access_token=token
+    )
 
 
 @router.post("/logout")

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { api } from "../../api";
 
 interface HealthProfileData {
@@ -59,6 +59,11 @@ const SLEEP_OPTIONS = [
 
 // Animated Water-level Trend Graph Component
 function WaterLevelChart({ data, maxValue, colorClass, label }: { data: { val: number, date: string }[], maxValue: number, colorClass: string, label: string }) {
+    // useId generates a stable, unique ID per component instance —
+    // critical for Safari/WebKit which requires globally unique SVG gradient IDs.
+    const uid = useId();
+    const gradientId = `grad-${uid.replace(/:/g, "")}`;
+
     if (data.length === 0) return null;
 
     // We create a wave path by animating multiple paths via CSS
@@ -74,9 +79,6 @@ function WaterLevelChart({ data, maxValue, colorClass, label }: { data: { val: n
         return `${x},${y}`;
     }).join(" ");
 
-    // Clean label for ID
-    const safeId = `grad-${label.replace(/[^a-zA-Z]/g, "x")}`;
-
     return (
         <div className="relative w-full h-32 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex flex-col justify-end">
             <div className="absolute top-2 left-3 z-10 text-xs font-semibold text-slate-500">{label}</div>
@@ -84,33 +86,33 @@ function WaterLevelChart({ data, maxValue, colorClass, label }: { data: { val: n
             <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full h-full opacity-80">
                 <style>
                     {`
-                        @keyframes wave {
+                        @keyframes wave-${gradientId} {
                             0% { transform: translateX(0); }
                             100% { transform: translateX(${width * -1}px); }
                         }
-                        .animate-wave-1 { animation: wave 12s linear infinite; }
-                        .animate-wave-2 { animation: wave 8s linear infinite reverse; opacity: 0.5; }
+                        .wave1-${gradientId} { animation: wave-${gradientId} 12s linear infinite; }
+                        .wave2-${gradientId} { animation: wave-${gradientId} 8s linear infinite reverse; opacity: 0.5; }
                     `}
                 </style>
                 <defs>
-                    <linearGradient id={safeId} x1="0" x2="0" y1="0" y2="1">
+                    <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
                         <stop offset="0%" stopColor="currentColor" stopOpacity="0.6" className={colorClass} />
                         <stop offset="100%" stopColor="currentColor" stopOpacity="0.1" className={colorClass} />
                     </linearGradient>
                 </defs>
 
                 {/* Background wave (offset) */}
-                <g className="animate-wave-2">
+                <g className={`wave2-${gradientId}`}>
                     <path
                         d={`M0,${height} L${pathPoints} L${width},${height} L${width * 2},${height} Z`}
-                        fill={`url(#${safeId})`}
+                        fill={`url(#${gradientId})`}
                     />
                 </g>
                 {/* Foreground wave */}
-                <g className="animate-wave-1">
+                <g className={`wave1-${gradientId}`}>
                     <path
                         d={`M0,${height} L${pathPoints} L${width * 2},${height} Z`}
-                        fill={`url(#${safeId})`}
+                        fill={`url(#${gradientId})`}
                     />
                 </g>
                 <polyline
@@ -126,7 +128,7 @@ function WaterLevelChart({ data, maxValue, colorClass, label }: { data: { val: n
             <div className="absolute top-0 left-0 w-full h-full flex justify-between items-end px-2 pb-1 pointer-events-none">
                 {data.map((d, i) => (
                     <div key={i} className="flex flex-col items-center gap-1 z-10">
-                        <span className="text-[10px] font-medium text-slate-700 bg-white/70 px-1 rounded backdrop-blur-sm">{d.val}</span>
+                        <span className="text-[10px] font-medium text-slate-700 bg-white/70 px-1 rounded">{d.val}</span>
                     </div>
                 ))}
             </div>

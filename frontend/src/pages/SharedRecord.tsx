@@ -83,7 +83,7 @@ export default function SharedRecordPage() {
                     {/* Image */}
                     {record.image_url && (
                         <img
-                            src={`${API}${record.image_url}`}
+                            src={record.image_url.startsWith("http") ? record.image_url : `${API}${record.image_url}`}
                             alt="カルテ画像"
                             className="w-full rounded-lg mb-4 border border-slate-200"
                         />

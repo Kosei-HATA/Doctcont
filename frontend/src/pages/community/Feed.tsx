@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { api } from "../../api";
+import { api, uploadFormData } from "../../api";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_URL ?? "";
 
 interface ReactionCounts {
     cheer: number;
@@ -107,13 +107,7 @@ export default function Feed() {
     async function uploadImage(file: File): Promise<string | null> {
         const formData = new FormData();
         formData.append("file", file);
-        const res = await fetch(`${API}/api/upload`, {
-            method: "POST",
-            body: formData,
-            credentials: "include",
-        });
-        if (!res.ok) throw new Error("Upload failed");
-        const data = await res.json();
+        const data = await uploadFormData<{ url: string }>("/api/upload", formData);
         return data.url;
     }
 
@@ -452,8 +446,9 @@ export default function Feed() {
                         {/* Post image */}
                         {post.image_url && (
                             <img
-                                src={`${API}${post.image_url}`}
+                                src={post.image_url.startsWith("http") ? post.image_url : `${API}${post.image_url}`}
                                 alt="投稿画像"
+                                crossOrigin="anonymous"
                                 className="w-full max-h-96 object-cover rounded-lg mb-3 border border-slate-200"
                             />
                         )}

@@ -4,6 +4,8 @@ import { api } from "../../api";
 export interface MessageResponse {
     id: string;
     sender_patient_id: string;
+    sender_display_name: string | null;
+    sender_real_name: string | null;
     recipient_type: string;
     recipient_user_id: string | null;
     recipient_name: string | null;
@@ -39,7 +41,8 @@ function DocumentBadge({ docId }: { docId: string }) {
     );
 
     const API = import.meta.env.VITE_API_URL ?? "";
-    const downloadUrl = `${API}${doc.file_url}`;
+    // If file_url is already a full URL (e.g. GCS), don't prepend API base
+    const downloadUrl = doc.file_url.startsWith("http") ? doc.file_url : `${API}${doc.file_url}`;
     return (
         <a
             href={downloadUrl}
@@ -91,9 +94,14 @@ export default function CompanyDashboard() {
                                         {new Date(msg.created_at).toLocaleString("ja-JP")}
                                     </span>
                                 </div>
-                                <div className="flex gap-4 text-sm text-slate-600 mb-3">
+                                <div className="flex flex-wrap gap-2 items-center mb-2">
+                                    {msg.sender_real_name ? (
+                                        <span className="text-sm font-semibold text-slate-900">{msg.sender_real_name}</span>
+                                    ) : msg.sender_display_name ? (
+                                        <span className="text-sm font-semibold text-slate-900">{msg.sender_display_name}</span>
+                                    ) : null}
                                     <span className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">
-                                        患者ID: {msg.sender_patient_id.substring(0, 8)}...
+                                        ID: {msg.sender_patient_id.substring(0, 8)}...
                                     </span>
                                 </div>
                                 {msg.body && (

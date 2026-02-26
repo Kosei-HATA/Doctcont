@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+app.db
+test.db
+*.db
+uploads/
+backend.log
+.env
+.env.local
+.git
+frontend/

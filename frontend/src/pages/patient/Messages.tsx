@@ -384,7 +384,7 @@ export default function Messages() {
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <a href={`${API}${d.file_url}`} target="_blank" className="text-xs text-blue-600 hover:underline">表示</a>
+                                    <a href={d.file_url.startsWith("http") ? d.file_url : `${API}${d.file_url}`} target="_blank" className="text-xs text-blue-600 hover:underline">表示</a>
                                     <button onClick={() => deletDoc(d.id)} className="text-xs text-red-400 hover:text-red-600">削除</button>
                                 </div>
                             </div>

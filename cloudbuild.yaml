@@ -1,0 +1,84 @@
+# Cloud Build pipeline for Aflacintern (GCP Cloud Run)
+# Usage:
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions _REGION=asia-northeast1,_BACKEND_URL=https://aflac-backend-XXXX-an.a.run.app
+
+substitutions:
+  _REGION: asia-northeast1          # Tokyo region — change as needed
+  _BACKEND_IMAGE: gcr.io/$PROJECT_ID/aflac-backend
+  _FRONTEND_IMAGE: gcr.io/$PROJECT_ID/aflac-frontend
+  _BACKEND_SERVICE: aflac-backend
+  _FRONTEND_SERVICE: aflac-frontend
+  _BACKEND_URL: https://aflac-backend-placeholder.run.app  # Set in your trigger
+
+steps:
+  # ── Build Backend ─────────────────────────────────────────────────
+  - name: gcr.io/cloud-builders/docker
+    id: build-backend
+    args:
+      - build
+      - -t
+      - $_BACKEND_IMAGE
+      - ./backend
+
+  # ── Build Frontend ────────────────────────────────────────────────
+  - name: gcr.io/cloud-builders/docker
+    id: build-frontend
+    args:
+      - build
+      - -t
+      - $_FRONTEND_IMAGE
+      - ./frontend
+
+  # ── Push both images ──────────────────────────────────────────────
+  - name: gcr.io/cloud-builders/docker
+    id: push-backend
+    waitFor: [build-backend]
+    args: [push, $_BACKEND_IMAGE]
+
+  - name: gcr.io/cloud-builders/docker
+    id: push-frontend
+    waitFor: [build-frontend]
+    args: [push, $_FRONTEND_IMAGE]
+
+  # ── Deploy Backend to Cloud Run ───────────────────────────────────
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy-backend
+    waitFor: [push-backend]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_BACKEND_SERVICE
+      - --image=$_BACKEND_IMAGE
+      - --region=$_REGION
+      - --platform=managed
+      - --allow-unauthenticated
+      - --set-env-vars=ALLOWED_ORIGINS=$_BACKEND_URL
+      - --memory=512Mi
+      - --cpu=1
+      - --min-instances=0
+      - --max-instances=5
+
+  # ── Deploy Frontend to Cloud Run ──────────────────────────────────
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy-frontend
+    waitFor: [push-frontend, deploy-backend]
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - $_FRONTEND_SERVICE
+      - --image=$_FRONTEND_IMAGE
+      - --region=$_REGION
+      - --platform=managed
+      - --allow-unauthenticated
+      - --set-env-vars=BACKEND_URL=$_BACKEND_URL
+      - --memory=256Mi
+      - --cpu=1
+      - --min-instances=0
+      - --max-instances=5
+
+images:
+  - $_BACKEND_IMAGE
+  - $_FRONTEND_IMAGE

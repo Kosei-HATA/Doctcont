@@ -35,23 +35,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const login = async (username: string, password: string) => {
-        const u = await api<User>("/api/auth/login", {
+        const u = await api<User & { access_token?: string }>("/api/auth/login", {
             method: "POST",
             body: JSON.stringify({ username, password }),
         });
+        if (u.access_token) {
+            localStorage.setItem("doctcont_access_token", u.access_token);
+        }
         setUser(u);
     };
 
     const register = async (username: string, password: string, role: string, realName?: string, displayName?: string) => {
-        const u = await api<User>("/api/auth/register", {
+        const u = await api<User & { access_token?: string }>("/api/auth/register", {
             method: "POST",
             body: JSON.stringify({ username, password, role, real_name: realName, display_name: displayName }),
         });
+        if (u.access_token) {
+            localStorage.setItem("doctcont_access_token", u.access_token);
+        }
         setUser(u);
     };
 
     const logout = async () => {
-        await api("/api/auth/logout", { method: "POST" });
+        await api("/api/auth/logout", { method: "POST" }).catch(() => { });
+        localStorage.removeItem("doctcont_access_token");
         setUser(null);
     };
 

@@ -1,4 +1,5 @@
 import os
+import uuid
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -11,12 +12,27 @@ from schemas import (
 )
 from auth import require_patient
 
+UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads")
+GCS_BUCKET = os.getenv("GCS_BUCKET", "")
+
 router = APIRouter(prefix="/api/patient/me", tags=["messages"])
 
-UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads")
+
+def _save_upload(content: bytes, filename: str, content_type: str) -> str:
+    """Save to GCS in production, local filesystem in dev."""
+    if GCS_BUCKET:
+        from google.cloud import storage
+        client = storage.Client()
+        blob = client.bucket(GCS_BUCKET).blob(f"docs/{filename}")
+        blob.upload_from_string(content, content_type=content_type)
+        return f"https://storage.googleapis.com/{GCS_BUCKET}/docs/{filename}"
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    filepath = os.path.join(UPLOAD_DIR, filename)
+    with open(filepath, "wb") as f:
+        f.write(content)
+    return f"/api/uploads/{filename}"
 
 
-# ── Documents ─────────────────────────────────
 
 @router.get("/documents", response_model=list[DocumentResponse])
 async def list_documents(
@@ -39,19 +55,16 @@ async def upload_document(
     db: AsyncSession = Depends(get_db),
     patient: User = Depends(require_patient),
 ):
-    import uuid
     ext = os.path.splitext(file.filename or "file")[1] or ".pdf"
     filename = f"doc_{uuid.uuid4().hex[:12]}{ext}"
-    filepath = os.path.join(UPLOAD_DIR, filename)
-
     content = await file.read()
-    with open(filepath, "wb") as f:
-        f.write(content)
+    content_type = file.content_type or "application/octet-stream"
+    file_url = _save_upload(content, filename, content_type)
 
     doc = Document(
         patient_id=patient.id,
         title=title,
-        file_url=f"/api/uploads/{filename}",
+        file_url=file_url,
         doc_type=doc_type,
     )
     db.add(doc)

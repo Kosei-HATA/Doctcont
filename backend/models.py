@@ -251,18 +251,61 @@ class HealthProfile(Base):
 
     id = Column(String, primary_key=True, default=generate_uuid)
     patient_id = Column(String, ForeignKey("users.id"), nullable=False, unique=True, index=True)
-    # Questionnaire answers stored as JSON
-    diet_restrictions = Column(JSON, nullable=True, default=list)  # e.g. ["gluten_free", "low_sodium"]
+    # ── 旧フィールド ──
+    diet_restrictions = Column(JSON, nullable=True, default=list)
     can_travel = Column(Boolean, nullable=True)
     travel_notes = Column(Text, nullable=True)
-    exercise_level = Column(String(50), nullable=True)  # none, light, moderate, active
+    exercise_level = Column(String(50), nullable=True)
     allergies = Column(JSON, nullable=True, default=list)
     current_medications = Column(JSON, nullable=True, default=list)
-    mobility_level = Column(String(50), nullable=True)  # independent, assisted, wheelchair, bedridden
-    sleep_quality = Column(String(50), nullable=True)  # good, fair, poor
-    pain_level = Column(Integer, nullable=True)  # 0-10
+    mobility_level = Column(String(50), nullable=True)
+    sleep_quality = Column(String(50), nullable=True)
+    pain_level = Column(Integer, nullable=True)
     additional_notes = Column(Text, nullable=True)
+    # ── 新質問票フィールド ──
+    forbidden_foods = Column(Text, nullable=True)          # 食べてはいけないもの（自由記述）
+    exercise_restriction = Column(String(20), nullable=True)  # 運動: ok/caution/ng
+    outing_restriction = Column(String(20), nullable=True)    # 外出: ok/caution/ng
+    prolonged_standing = Column(String(20), nullable=True)    # 長時間の立ち姿勢: ok/caution/ng
+    desk_work = Column(String(20), nullable=True)             # 長時間のデスクワーク: ok/caution/ng
+    alcohol = Column(String(20), nullable=True)               # 飲酒: ok/caution/ng
+    smoking = Column(String(20), nullable=True)               # 喫煙: ok/caution/ng
+    bathing = Column(String(20), nullable=True)               # 入浴: ok/caution/ng
+    transportation = Column(JSON, nullable=True, default=list) # 交通手段（複数選択）
+    driving = Column(String(20), nullable=True)               # 運転: ok/caution/ng
+    medication_status = Column(Text, nullable=True)           # 服薬状況（自由記述）
+    needs_hospital_visit = Column(Boolean, nullable=True)     # 通院の必要性
+    medication_side_effects = Column(Text, nullable=True)     # 薬の副作用（自由記述）
+    heavy_lifting = Column(String(20), nullable=True)         # 重いものの負担: ok/caution/ng
+    commute_method = Column(JSON, nullable=True, default=list) # 通勤手段（複数選択）
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+# ── Medical Appointments (通院・入院カレンダー) ───────────
+
+class AppointmentType(str, enum.Enum):
+    hospital_visit = "hospital_visit"  # 通院
+    hospitalization = "hospitalization"  # 入院
+    other = "other"                     # その他
+
+
+class MedicalAppointment(Base):
+    __tablename__ = "medical_appointments"
+
+    id = Column(String, primary_key=True, default=generate_uuid)
+    patient_id = Column(String, ForeignKey("users.id"), nullable=False, index=True)
+    title = Column(String(200), nullable=False)
+    event_type = Column(Enum(AppointmentType), nullable=False, default=AppointmentType.hospital_visit)
+    start_date = Column(String(10), nullable=False)   # ISO date: YYYY-MM-DD
+    end_date = Column(String(10), nullable=True)       # 入院期間の終了日（通院はNone）
+    hospital_name = Column(String(200), nullable=True)
+    department = Column(String(100), nullable=True)
+    notes = Column(Text, nullable=True)
+    share_token = Column(String(64), nullable=True, unique=True, index=True)  # 共有トークン
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    patient = relationship("User")
 
 
 # ── Vital Logs ────────────────────────────────────────
